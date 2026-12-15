@@ -162,3 +162,63 @@ p {
   background-size: 28px 28px;
   background-position: -1px -1px;
 }
+
+/* ---- Motion & interaction polish --------------------------------------- */
+
+/* Cursor-following glow, driven by <PointerEffects /> via --sx / --sy */
+[data-spotlight] {
+  position: relative;
+}
+[data-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(320px circle at var(--sx, 50%) var(--sy, 50%), var(--accent-soft), transparent 70%);
+}
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+[data-magnetic] {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Slowly drifting accent aurora behind the hero */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 5%, 0) scale(1.12);
+  }
+}
+.aurora {
+  background: radial-gradient(closest-side, var(--accent) 0%, transparent 100%);
+  opacity: 0.13;
+  filter: blur(60px);
+  animation: aurora 16s ease-in-out infinite;
+}
+.dark .aurora {
+  opacity: 0.18;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+}
+
+
+@keyframes loading {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 100%;
+  }
+}

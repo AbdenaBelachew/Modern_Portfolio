@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google';
 import { site } from '@/data/site';
 import MotionProvider from '@/components/MotionProvider';
 import ThemeColorSync from '@/components/ThemeColorSync';
+import CommandPalette from '@/components/CommandPalette';
+import PointerEffects from '@/components/PointerEffects';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -31,6 +33,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.url }],
   keywords: [
     'Abdena Belachew',
+    'senior full-stack .NET developer',
     'enterprise software engineer',
     'full-stack developer',
     '.NET',
@@ -71,7 +74,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint so a saved theme never flashes the wrong colors.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -91,7 +94,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <ThemeColorSync />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <CommandPalette />
+          <PointerEffects />
+        </MotionProvider>
       </body>
     </html>
   );

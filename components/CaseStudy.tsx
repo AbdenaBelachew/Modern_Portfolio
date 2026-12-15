@@ -74,6 +74,7 @@ export default function CaseStudy({ project }: { project: Project }) {
     project.problem && { label: 'The problem', body: project.problem },
     project.solution && { label: 'The approach', body: project.solution },
     project.rationale && { label: 'Why it’s built this way', body: project.rationale },
+    project.role && { label: 'My role', body: project.role },
   ].filter(Boolean) as { label: string; body: string }[];
 
   return (
@@ -160,17 +161,30 @@ export default function CaseStudy({ project }: { project: Project }) {
       <div className="container-page mt-16 md:mt-24">
         {story.map((s, i) => (
           <StorySection key={s.label} index={i + 1} label={s.label}>
-            <p className="text-xl leading-relaxed text-ink/85 md:text-2xl md:leading-snug">{s.body}</p>
+            <p className="text-xl leading-relaxed text-ink/85 md:text-2xl md:leading-snug"><WithPlaceholders text={s.body} /></p>
           </StorySection>
         ))}
 
-        <StorySection index={story.length + 1} label="Outcome">
+        {project.features && (
+          <StorySection index={story.length + 1} label="Key features">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {project.features.map((f) => (
+                <li key={f} className="flex gap-3 text-lg leading-snug text-ink/85">
+                  <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                  <WithPlaceholders text={f} />
+                </li>
+              ))}
+            </ul>
+          </StorySection>
+        )}
+        <StorySection index={story.length + (project.features ? 2 : 1)} label="Outcome">
           <p className="border-l-2 border-accent pl-5 font-display text-2xl leading-snug font-medium md:pl-7 md:text-[2.1rem]">
-            {project.result}
+            <WithPlaceholders text={project.result} />
           </p>
         </StorySection>
 
-        <StorySection index={story.length + 2} label="Stack by layer">
+        {layers.length > 0 && (
+        <StorySection index={story.length + (project.features ? 3 : 2)} label="Stack by layer">
           <dl className="divide-y divide-line border-y border-line">
             {layers.map(({ layer, items }) => (
               <div key={layer} className="grid gap-3 py-4 sm:grid-cols-[12rem_1fr] sm:items-center">
@@ -189,8 +203,9 @@ export default function CaseStudy({ project }: { project: Project }) {
             ))}
           </dl>
         </StorySection>
+        )}
 
-        <StorySection index={story.length + 3} label="See it">
+        <StorySection index={story.length + (project.features ? 3 : 2) + (layers.length > 0 ? 1 : 0)} label="See it">
           {project.live || project.repo ? (
             <div className="flex flex-wrap gap-3">
               {project.live && (

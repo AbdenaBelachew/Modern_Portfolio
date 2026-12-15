@@ -150,28 +150,30 @@ export default function ProjectCard({ project, index, flip }: { project: Project
           <dl className="grid gap-4 pb-5 text-[15px] sm:grid-cols-2 md:grid-cols-1 md:border-y md:border-line md:pt-5 lg:grid-cols-2">
             <div>
               <dt className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Problem</dt>
-              <dd className="mt-1.5 leading-relaxed text-ink/80">{project.problem}</dd>
+              <dd className="mt-1.5 leading-relaxed text-ink/80"><WithPlaceholders text={project.problem} /></dd>
             </div>
             <div>
               <dt className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Approach</dt>
-              <dd className="mt-1.5 leading-relaxed text-ink/80">{project.solution}</dd>
+              <dd className="mt-1.5 leading-relaxed text-ink/80"><WithPlaceholders text={project.solution} /></dd>
             </div>
           </dl>
           </MobileDisclosure>
           </div>
         )}
 
-        <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technology">
+        {project.tech.length > 0 ? (
+          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technology">
           {project.tech.map((t) => (
             <li key={t} className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
               {t}
             </li>
           ))}
         </ul>
+        ) : null}
 
         <p className="mt-6 border-l-2 border-accent pl-4 text-[15px] text-ink/90">
           <span className="sr-only">Result: </span>
-          {project.result}
+          <WithPlaceholders text={project.result} />
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">

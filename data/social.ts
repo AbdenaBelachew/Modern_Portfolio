@@ -4,10 +4,11 @@ export type Social = {
   href: string;
 };
 
-export const email = 'abdiolbelachew@gmail.com';
+export const email = 'Abdiolbelachew@gmail.com';
+export const phone = { display: '+251 966 780 537', href: 'tel:+251966780537' };
 
 export const socials: Social[] = [
   { label: 'GitHub', handle: 'AbdenaBelachew', href: 'https://github.com/AbdenaBelachew' },
-  { label: 'LinkedIn', handle: 'in/abdiol', href: 'https://www.linkedin.com/in/abdiol' },
+  { label: 'LinkedIn', handle: 'in/abdenab', href: 'https://www.linkedin.com/in/abdenab' },
   { label: 'Email', handle: email, href: `mailto:${email}` },
 ];

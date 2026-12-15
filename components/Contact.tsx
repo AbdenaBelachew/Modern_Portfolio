@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, CircleAlert, Github, Linkedin, LoaderCircle, Mail, Send } from 'lucide-react';
-import { email, socials, type Social } from '@/data/social';
+import { ArrowUpRight, Check, CircleAlert, Github, Linkedin, LoaderCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { email, phone, socials, type Social } from '@/data/social';
+import { site } from '@/data/site';
 import QuickActions from './QuickActions';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
@@ -88,7 +89,7 @@ export default function Contact() {
     }
 
     if (!endpoint) {
-      const subject = encodeURIComponent(`Project inquiry from ${values.name}`);
+      const subject = encodeURIComponent(`Portfolio inquiry from ${values.name}`);
       const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       setStatus('handoff');
@@ -115,7 +116,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="py-24 md:py-32">
       <div className="container-page">
-        <SectionHeading id="contact-title" label="05 — Let's talk" title="Have a system that needs building?" />
+        <SectionHeading id="contact-title" label="07 — Contact" title="Have a system that needs building?" />
 
         <div className="grid gap-14 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5 lg:col-span-4 lg:col-start-4">
@@ -150,6 +151,22 @@ export default function Contact() {
                   </li>
                 );
               })}
+              <li className="border-b border-line">
+                <a href={phone.href} className="group flex items-center gap-4 py-4">
+                  <Phone size={17} aria-hidden className="text-muted transition-colors duration-300 group-hover:text-accent" />
+                  <span className="text-sm font-medium">Phone</span>
+                  <span className="ml-auto text-sm text-muted transition-colors group-hover:text-ink">{phone.display}</span>
+                  <span className="w-[15px]" aria-hidden />
+                </a>
+              </li>
+              <li className="border-b border-line">
+                <div className="flex items-center gap-4 py-4">
+                  <MapPin size={17} aria-hidden className="text-muted" />
+                  <span className="text-sm font-medium">Location</span>
+                  <span className="ml-auto text-sm text-muted">{site.location}</span>
+                  <span className="w-[15px]" aria-hidden />
+                </div>
+              </li>
             </Reveal>
 
             <Reveal delay={0.15} className="mt-6">

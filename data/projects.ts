@@ -16,6 +16,9 @@ export type Project = {
   solution?: string;
   // Why the system is shaped the way it is.
   rationale?: string;
+  // Key features and Abdena's own role, only where verified.
+  features?: string[];
+  role?: string;
   result: string;
   // Short "at a glance" facts from the original write-up.
   facts?: { label: string; value: string }[];
@@ -30,55 +33,6 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    slug: 'odaa-erp',
-    name: 'Odaa ERP',
-    category: 'Enterprise ERP Platform',
-    labels: ['ERP', 'Full-stack', 'DevOps'],
-    year: '[PLACEHOLDER: year]',
-    description:
-      'An enterprise resource planning platform designed around core business operations, internal workflows, reporting, and modular business services.',
-    result: 'Containerized deployments with automated CI/CD and separate QA and production environments.',
-    facts: [
-      { label: 'Delivery', value: 'CI/CD' },
-      { label: 'Runtime', value: 'Kubernetes' },
-      { label: 'Environments', value: 'QA + Production' },
-    ],
-    tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'Kubernetes', 'Harbor', 'GitHub Actions'],
-    image: null, // [PLACEHOLDER] add a screenshot, e.g. '/projects/odaa-erp.webp'
-    live: null, // [PLACEHOLDER] live demo URL
-    repo: null, // [PLACEHOLDER] repository URL
-    featured: true,
-  },
-  {
-    slug: 'sap-erp',
-    name: 'Enterprise ERP Transformation — SAP Initiative',
-    category: 'Enterprise ERP',
-    labels: ['ERP', 'Enterprise'],
-    year: '2025',
-    status: 'Ongoing',
-    description:
-      'Contributing to a large-scale enterprise ERP transformation: implementation support, enterprise system integration, workflow optimization, and alignment of technical solutions with business processes.',
-    overview:
-      'Part of a large-scale SAP ERP transformation: implementation support, enterprise system integration, workflow optimization, and alignment of technical solutions with business processes across domains.',
-    problem:
-      'Legacy processes and siloed systems made enterprise operations harder to standardize, integrate, and scale.',
-    solution:
-      'Supported SAP implementation activities, system integration, workflow optimization, and cross-functional delivery so technical solutions matched operational needs.',
-    rationale:
-      'ERP transformation succeeds when implementation, integration, and delivery stay aligned with how the business actually works.',
-    result: 'Stronger alignment between enterprise platforms, business workflows, and day-to-day operations.',
-    facts: [
-      { label: 'Scope', value: 'Enterprise' },
-      { label: 'Platform', value: 'SAP ERP' },
-      { label: 'Focus', value: 'Integration' },
-    ],
-    tech: ['SAP ERP', 'SAP ABAP', 'SAP Basis', 'SAP Fiori', 'Enterprise Integration'],
-    image: '/projects/sap-erp.webp',
-    live: null,
-    repo: null,
-    featured: true,
-  },
   {
     slug: 'shareholder-gam',
     name: 'Shareholder Management / General Annual Meeting System',
@@ -96,6 +50,7 @@ export const projects: Project[] = [
       'A secure ASP.NET platform with SQL Server and LDAP/AD covering the shareholder register, subscriptions, dividends, attendance, and voting.',
     rationale:
       'Shareholder operations and AGM voting need identity-backed access, accurate registers, and auditable meeting workflows.',
+    role: 'Developed and deployed this platform.',
     result: 'A deployed, identity-integrated system for governance meetings and shareholder operations.',
     facts: [
       { label: 'Access', value: 'LDAP/AD' },
@@ -124,6 +79,7 @@ export const projects: Project[] = [
       'An ASP.NET platform with LDAP/AD and SQL Server for compliance, risk assessment, internal controls, reporting, and action tracking.',
     rationale:
       'Risk and compliance work needs a single register, clear ownership, and follow-up that does not live in spreadsheets.',
+    role: 'Designed, developed and deployed this platform.',
     result: 'Deployed governance workflows with clearer accountability and follow-up.',
     facts: [
       { label: 'Controls', value: 'Tracked' },
@@ -132,6 +88,35 @@ export const projects: Project[] = [
     ],
     tech: ['ASP.NET', 'C#', 'SQL Server', 'LDAP / Active Directory', 'EPPlus', 'Bootstrap'],
     image: '/projects/risk-compliance.webp',
+    live: null,
+    repo: null,
+    featured: true,
+  },
+  {
+    slug: 'outsourcing-ms',
+    name: 'Outsourcing Management System',
+    category: 'Workforce Operations',
+    labels: ['Internal system'],
+    year: '2024',
+    status: 'Deployed',
+    description:
+      'Workforce and vendor management covering outsourced employees, attendance, incidents, materials, audits, invoices, and SLA-oriented tracking.',
+    overview:
+      'Built and deployed a workforce and vendor management platform covering outsourced employees, attendance, incidents, materials, audits, invoices, and SLA-oriented tracking.',
+    problem: 'Outsourced staff, incidents, materials, invoices, and SLA performance were managed across disconnected tools.',
+    solution:
+      'A React and Node.js platform with Material UI, LDAP/AD, and SQL Server covering the full outsourced workforce and vendor lifecycle.',
+    rationale:
+      'Outsourced operations need one place for people, attendance, incidents, and vendor SLAs instead of disconnected trackers.',
+    role: 'Built and deployed this platform.',
+    result: 'A single operational workspace for workforce, vendor, and SLA tracking.',
+    facts: [
+      { label: 'Workforce', value: 'Outsourced' },
+      { label: 'SLA', value: 'Tracked' },
+      { label: 'Status', value: 'Deployed' },
+    ],
+    tech: ['React', 'Node.js', 'Material UI', 'LDAP/AD', 'SQL Server'],
+    image: '/projects/outsourcing.webp',
     live: null,
     repo: null,
     featured: true,
@@ -150,6 +135,7 @@ export const projects: Project[] = [
     problem: 'Physical and scattered records made retrieval slow and compliance reporting painful.',
     solution: 'A secure archive with mass upload, retrieval, access control, and reporting across branches.',
     rationale: 'Retrievability and access control matter more than a generic file dump when records span many branches.',
+    role: 'Developed this platform and prepared it for deployment.',
     result: 'Faster retrieval and a cleaner compliance trail for archived records.',
     facts: [
       { label: 'Access', value: 'Controlled' },
@@ -160,31 +146,132 @@ export const projects: Project[] = [
     image: '/projects/archive.webp',
     live: null,
     repo: null,
+    featured: true,
   },
   {
-    slug: 'outsourcing-ms',
-    name: 'Outsourcing Management System',
-    category: 'Workforce Operations',
-    labels: ['Internal system'],
-    year: '2024',
-    status: 'Deployed',
+    slug: 'asset-disposal',
+    name: 'Asset Disposal System',
+    category: 'Enterprise Solution',
+    labels: ['Enterprise', 'Internal system'],
+    year: '[PLACEHOLDER: year]',
     description:
-      'Workforce and vendor management covering outsourced employees, attendance, incidents, materials, audits, invoices, and SLA-oriented tracking.',
+      'Internal enterprise system for managing the disposal of bank assets.',
     overview:
-      'Built and deployed a workforce and vendor management platform covering outsourced employees, attendance, incidents, materials, audits, invoices, and SLA-oriented tracking.',
-    problem: 'Outsourced staff, incidents, materials, invoices, and SLA performance were managed across disconnected tools.',
-    solution:
-      'A React and Node.js platform with Material UI, LDAP/AD, and SQL Server covering the full outsourced workforce and vendor lifecycle.',
-    rationale:
-      'Outsourced operations need one place for people, attendance, incidents, and vendor SLAs instead of disconnected trackers.',
-    result: 'A single operational workspace for workforce, vendor, and SLA tracking.',
+      'An internal enterprise system for managing the disposal of bank assets.',
+    problem: 'Disposing of bank assets involved manual steps that were hard to track and approve.',
+    solution: 'An internal system that records each asset disposal and follows it through to completion.',
+    role: 'Developed this internal system.',
+    result: 'One place to see and track every asset disposal.',
+    tech: [], // [PLACEHOLDER] add the verified technology stack
+    image: null, // [PLACEHOLDER] screenshot or mockup, e.g. '/projects/asset-disposal.webp'
+    live: null,
+    repo: null,
+    featured: true,
+  },
+  {
+    slug: 'audit-ms',
+    name: 'Audit Management System',
+    category: 'Enterprise Solution',
+    labels: ['Enterprise', 'Governance'],
+    year: '[PLACEHOLDER: year]',
+    description:
+      'Internal enterprise system supporting audit management.',
+    overview:
+      'An internal enterprise system supporting audit management.',
+    problem: 'Audit work and its follow-up were hard to track and report on.',
+    solution: 'An internal system that organizes audits, findings and follow-up actions in one place.',
+    role: 'Developed this internal system.',
+    result: 'Clearer audit tracking and reporting.',
+    tech: [], // [PLACEHOLDER] add the verified technology stack
+    image: null, // [PLACEHOLDER] screenshot or mockup, e.g. '/projects/asset-disposal.webp'
+    live: null,
+    repo: null,
+    featured: true,
+  },
+  {
+    slug: 'deposit-mobilization',
+    name: 'Deposit Mobilization System',
+    category: 'Enterprise Solution',
+    labels: ['Enterprise', 'Banking'],
+    year: '[PLACEHOLDER: year]',
+    description:
+      'Internal enterprise system supporting deposit mobilization.',
+    overview:
+      'An internal enterprise system supporting deposit mobilization.',
+    problem: 'Deposit mobilization activity was difficult to track and review.',
+    solution: 'An internal system that records mobilization activity and makes it easy to follow and report.',
+    role: 'Developed this internal system.',
+    result: 'Clearer visibility into deposit mobilization.',
+    tech: [], // [PLACEHOLDER] add the verified technology stack
+    image: null, // [PLACEHOLDER] screenshot or mockup, e.g. '/projects/asset-disposal.webp'
+    live: null,
+    repo: null,
+    featured: true,
+  },
+  {
+    slug: 'insurance-ms',
+    name: 'Insurance Management System',
+    category: 'Enterprise Solution',
+    labels: ['Enterprise', 'Banking'],
+    year: '[PLACEHOLDER: year]',
+    description:
+      'Internal enterprise system for managing insurance.',
+    overview:
+      'An internal enterprise system for managing insurance.',
+    problem: 'Insurance records and renewals were difficult to manage and keep track of.',
+    solution: 'An internal system that keeps insurance records in one place and supports follow-up.',
+    role: 'Developed this internal system.',
+    result: 'Insurance information managed in one system.',
+    tech: [], // [PLACEHOLDER] add the verified technology stack
+    image: null, // [PLACEHOLDER] screenshot or mockup, e.g. '/projects/asset-disposal.webp'
+    live: null,
+    repo: null,
+    featured: true,
+  },
+  {
+    slug: 'odaa-erp',
+    name: 'Odaa ERP',
+    category: 'Enterprise ERP Platform',
+    labels: ['ERP', 'Full-stack', 'DevOps'],
+    year: '[PLACEHOLDER: year]',
+    description:
+      'An enterprise resource planning platform designed around core business operations, internal workflows, reporting, and modular business services.',
+    result: 'Containerized deployments with automated CI/CD and separate QA and production environments.',
     facts: [
-      { label: 'Workforce', value: 'Outsourced' },
-      { label: 'SLA', value: 'Tracked' },
-      { label: 'Status', value: 'Deployed' },
+      { label: 'Delivery', value: 'CI/CD' },
+      { label: 'Runtime', value: 'Kubernetes' },
+      { label: 'Environments', value: 'QA + Production' },
     ],
-    tech: ['React', 'Node.js', 'Material UI', 'LDAP/AD', 'SQL Server'],
-    image: '/projects/outsourcing.webp',
+    tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'Kubernetes', 'Harbor', 'GitHub Actions'],
+    image: null, // [PLACEHOLDER] add a screenshot, e.g. '/projects/odaa-erp.webp'
+    live: null, // [PLACEHOLDER] live demo URL
+    repo: null, // [PLACEHOLDER] repository URL
+  },
+  {
+    slug: 'sap-erp',
+    name: 'Enterprise ERP Transformation — SAP Initiative',
+    category: 'Enterprise ERP',
+    labels: ['ERP', 'Enterprise'],
+    year: '2025',
+    status: 'Ongoing',
+    description:
+      'Contributing to a large-scale enterprise ERP transformation: implementation support, enterprise system integration, workflow optimization, and alignment of technical solutions with business processes.',
+    overview:
+      'Part of a large-scale SAP ERP transformation: implementation support, enterprise system integration, workflow optimization, and alignment of technical solutions with business processes across domains.',
+    problem:
+      'Legacy processes and siloed systems made enterprise operations harder to standardize, integrate, and scale.',
+    solution:
+      'Supported SAP implementation activities, system integration, workflow optimization, and cross-functional delivery so technical solutions matched operational needs.',
+    rationale:
+      'ERP transformation succeeds when implementation, integration, and delivery stay aligned with how the business actually works.',
+    result: 'Stronger alignment between enterprise platforms, business workflows, and day-to-day operations.',
+    facts: [
+      { label: 'Scope', value: 'Enterprise' },
+      { label: 'Platform', value: 'SAP ERP' },
+      { label: 'Focus', value: 'Integration' },
+    ],
+    tech: ['SAP ERP', 'SAP ABAP', 'SAP Basis', 'SAP Fiori', 'Enterprise Integration'],
+    image: '/projects/sap-erp.webp',
     live: null,
     repo: null,
   },
@@ -368,4 +455,14 @@ export function techByLayer(tech: string[]) {
     groups.set(layer, [...(groups.get(layer) ?? []), t]);
   }
   return layerOrder.filter((l) => groups.has(l)).map((layer) => ({ layer, items: groups.get(layer)! }));
+}
+
+// Filter groups for the work section.
+export const projectGroups = ['Enterprise systems', 'ERP & platforms', 'Websites & SaaS'] as const;
+export type ProjectGroup = (typeof projectGroups)[number];
+
+export function groupOf(p: Project): ProjectGroup {
+  if (p.labels.some((l) => ['Website', 'SaaS', 'E-commerce'].includes(l))) return 'Websites & SaaS';
+  if (p.labels.includes('ERP')) return 'ERP & platforms';
+  return 'Enterprise systems';
 }

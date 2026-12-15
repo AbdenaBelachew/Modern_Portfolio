@@ -3,43 +3,59 @@
 
 export const site = {
   name: 'Abdena Belachew',
-  title: 'Enterprise Software Engineer & Full-Stack Developer',
-  stack: ['.NET', 'React', 'SAP ABAP/Fiori', 'ERP', 'SaaS', 'DevOps'],
+  title: 'Senior Full-Stack .NET Developer',
+  subtitle: 'Enterprise Applications | Software Engineering',
+  stack: ['C#', 'ASP.NET Core', 'React', 'SQL Server', 'Docker', 'Kubernetes'],
   url: 'https://abdena-belachew.vercel.app',
-  location: 'Based in Ethiopia',
+  location: 'Addis Ababa, Ethiopia',
   availability: 'Available for selected projects',
-  currentlyBuilding: 'Enterprise applications & SaaS platforms',
-  seoTitle: 'Abdena Belachew — Enterprise Software Engineer & Full-Stack Developer',
+  currentlyBuilding: 'Enterprise applications & integrations',
+  seoTitle: 'Abdena Belachew — Senior Full-Stack .NET Developer | Enterprise Applications',
   seoDescription:
-    'Abdena Belachew is an enterprise software engineer specializing in .NET, React, SAP, ERP systems, SaaS applications, and DevOps.',
+    'Abdena Belachew is a senior full-stack .NET developer building enterprise-grade applications for the banking sector: C#, ASP.NET Core, React, Node.js, SQL Server, PostgreSQL, Docker, Jenkins and Kubernetes.',
   // Set to null to show the editorial placeholder frame instead.
   photo: '/profile.jpg' as string | null,
   resume: '/resume.pdf',
 };
 
 export const hero = {
-  eyebrow: 'Engineering enterprise software',
-  lead: 'I build reliable enterprise applications, ERP systems, and digital platforms that turn complex business processes into maintainable software.',
-  techLine: ['.NET', 'React', 'SAP', 'ERP', 'DevOps'],
+  eyebrow: 'Enterprise applications · Banking sector',
+  lead: 'I design, build, deploy and support enterprise-grade applications — from requirements and architecture to CI/CD, production support and SAP ERP integration.',
+  techLine: ['C#', 'ASP.NET Core', 'React', 'SQL Server', 'Docker', 'Kubernetes'],
 };
 
 export const about = {
-  heading: 'Building software around real business problems.',
+  heading: 'Enterprise software, from requirements to production.',
   paragraphs: [
-    "I'm a software engineer focused on building enterprise applications and business systems that people actually rely on every day. My work sits at the intersection of software engineering, ERP, and business operations — from designing APIs and database-driven applications to integrating enterprise platforms and improving deployment workflows.",
-    "I've worked across full-stack development, SAP ERP implementation, internal business applications, reporting systems, document management, compliance workflows, and DevOps automation.",
+    'I am a full-stack and enterprise applications developer with professional experience designing, developing, deploying and maintaining enterprise-grade applications, particularly in the banking sector.',
+    'My expertise includes C#, ASP.NET Core, ASP.NET MVC, React, Node.js, REST APIs, SQL Server, PostgreSQL, Docker, Jenkins, Kubernetes and enterprise system integration.',
+    'I have worked across the complete software development lifecycle — requirements analysis and system architecture, implementation, testing, CI/CD, deployment and production support — and I have supported SAP ERP environments and contributed to enterprise digital transformation initiatives.',
   ],
-  focus: ['Enterprise applications', 'ERP modernization', 'SaaS architecture', 'Cloud & DevOps', 'Developer experience'],
+  focus: ['Enterprise applications', 'REST APIs & integrations', 'CI/CD & Kubernetes', 'SAP ERP support', 'Production reliability'],
   // The path my work has followed; the last step is where it's heading.
   path: [
-    'Software development',
-    'Enterprise applications',
-    'ERP / SAP',
+    'SAP ERP & enterprise support',
+    'Enterprise application development',
     'Full-stack engineering',
     'DevOps & infrastructure',
     'Enterprise architecture',
   ],
 };
+
+export const education = [
+  {
+    degree: 'MBA',
+    school: 'Maryland International College',
+    period: '2022 — 2024',
+    detail: 'CGPA 4.00',
+  },
+  {
+    degree: 'BSc, Computer Science & Engineering',
+    school: 'Adama Science & Technology University',
+    period: '2016 — 2021',
+    detail: 'CGPA 3.53',
+  },
+];
 
 export type ImpactItem = {
   title: string;
@@ -79,8 +95,10 @@ export const impact: ImpactItem[] = [
 
 export const nav = [
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'devops', label: 'DevOps' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ] as const;

@@ -1,5 +1,5 @@
 import { site } from '@/data/site';
-import { email, socials } from '@/data/social';
+import { email, phone, socials } from '@/data/social';
 
 export const dynamic = 'force-static';
 
@@ -15,6 +15,8 @@ export function GET() {
     `N:${last};${first};;;`,
     `FN:${site.name}`,
     `TITLE:${site.title}`,
+    `ADR;TYPE=WORK:;;${site.location};;;;`,
+    `TEL;TYPE=CELL:${phone.display.replace(/ /g, '')}`,
     `EMAIL;TYPE=INTERNET,PREF:${email}`,
     `URL:${site.url}`,
     `X-SOCIALPROFILE;TYPE=github:${profile('GitHub')}`,

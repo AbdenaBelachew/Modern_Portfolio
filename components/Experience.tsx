@@ -13,13 +13,13 @@ export default function Experience() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="border-y border-line bg-surface py-24 md:py-32">
+    <section id="experience" aria-labelledby="experience-title" className="border-t border-line py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
           id="experience-title"
-          label="04 — Experience"
-          title="From ERP implementation to full-stack delivery."
-          intro="A career that started inside an SAP rollout and grew into building and running the applications around it."
+          label="02 — Experience"
+          title="Building and running enterprise applications."
+          intro="Full-stack development at Cooperative Bank of Oromia, from backend and APIs to CI/CD and production support."
         />
 
         <ol ref={listRef} className="relative">

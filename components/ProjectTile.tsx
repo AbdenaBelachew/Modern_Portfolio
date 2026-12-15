@@ -15,7 +15,9 @@ export default function ProjectTile({ project }: { project: Project }) {
           </Link>
         </h3>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{project.description}</p>
-        <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted">{project.tech.join(' · ')}</p>
+        {project.tech.length > 0 && (
+          <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted">{project.tech.join(' · ')}</p>
+        )}
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">
           <CaseStudyLink project={project} compact />
           {(project.live || project.repo) && <ProjectLinks project={project} />}

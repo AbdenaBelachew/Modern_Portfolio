@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Download, Github, Linkedin } from 'lucide-react';
+import { socials } from '@/data/social';
 import { hero, site } from '@/data/site';
 import Button from './Button';
 import HeroDiagram from './HeroDiagram';
@@ -37,7 +39,6 @@ function LocalTime() {
 }
 
 export default function Hero() {
-  const [titleA, titleB] = site.title.split(' & ');
   const sectionRef = useRef<HTMLElement>(null);
 
   // Cursor-following spotlight on the grid; only for fine pointers.
@@ -89,6 +90,8 @@ export default function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-28 md:pt-32"
       style={{ '--mx': '70%', '--my': '30%', '--spot': '0' } as React.CSSProperties}
     >
+      {/* Slow accent aurora */}
+      <div aria-hidden className="aurora pointer-events-none absolute -top-24 right-[-10%] -z-10 size-[34rem] rounded-full" />
       {/* Static grid, faded toward the edges */}
       <div
         aria-hidden
@@ -123,9 +126,9 @@ export default function Hero() {
               {...step(2, 24)}
               className="mt-5 block text-[clamp(1.4rem,2.8vw,2.15rem)] leading-[1.15] font-normal tracking-[-0.02em] text-muted"
             >
-              {titleA}
+              <span className="text-ink">{site.title}</span>
               <br />
-              <span className="text-ink">&amp; {titleB}</span>
+              {site.subtitle}
             </motion.span>
           </h1>
 
@@ -133,15 +136,47 @@ export default function Hero() {
             {hero.lead}
           </motion.p>
 
-          <motion.div {...step(4, 10)} className="mt-10 flex flex-wrap gap-3">
-            <Button href="#work">View work</Button>
+          <motion.div {...step(4, 10)} className="mt-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap [&_a]:justify-center">
+            <span data-magnetic className="col-span-2 inline-block [&_a]:w-full sm:col-span-1 sm:[&_a]:w-auto">
+              <Button href="#work">View projects</Button>
+            </span>
+            <Button href={site.resume} download="Abdena-Belachew-CV.pdf" variant="secondary" arrow={false}>
+              <Download size={15} aria-hidden /> Download CV
+            </Button>
             <Button href="#contact" variant="secondary" arrow={false}>
               Contact me
             </Button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-palette'))}
+              aria-label="Open command palette"
+              className="hidden items-center gap-2 rounded-md px-3 py-3 font-mono text-xs text-muted transition-colors hover:text-ink md:inline-flex"
+            >
+              <kbd className="rounded border border-line-strong px-1.5 py-0.5">Ctrl K</kbd>
+              quick jump
+            </button>
+          </motion.div>
+
+          <motion.div {...step(5, 6)} className="mt-8 flex items-center gap-3">
+            {socials.filter((x) => x.label !== 'Email').map((x) => {
+              const Icon = x.label === 'GitHub' ? Github : Linkedin;
+              return (
+                <a
+                  key={x.label}
+                  href={x.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${x.label} profile (opens in a new tab)`}
+                  className="grid size-10 place-items-center rounded-md border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+                >
+                  <Icon size={17} aria-hidden />
+                </a>
+              );
+            })}
           </motion.div>
 
           <motion.ul
-            {...step(5, 6)}
+            {...step(6, 6)}
             aria-label="Core technologies"
             className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 font-mono text-[13px] text-muted"
           >

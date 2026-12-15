@@ -27,6 +27,7 @@ export default function Impact() {
               return (
                 <div
                   key={item.title}
+                  data-spotlight
                   className="group h-full rounded-md border border-line bg-bg p-6 transition-colors duration-300 hover:bg-surface sm:rounded-none sm:border-0 md:p-7"
                 >
                   <Icon

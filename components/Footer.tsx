@@ -33,7 +33,6 @@ export default function Footer() {
           </ul>
           <div className="text-xs text-muted md:text-right">
             <p>© {new Date().getFullYear()} {site.name}</p>
-            <p className="mt-1">Built with Next.js, Tailwind CSS &amp; Framer Motion.</p>
           </div>
         </div>
       </div>
